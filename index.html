@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Menu - Warung Tradisional</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-page="menu">
+
+    <!-- ===== HEADER & NAVIGASI ===== -->
+    <header>
+        <div class="bar">
+            <a class="logo" href="menu.html">Warung Makan Tradisional Syahda 👩🏻‍🍳</a>
+            <nav aria-label="Navigasi utama">
+                <a href="menu.html" class="aktif">Menu</a>
+                <a href="pesanan.html">Pesanan</a>
+                <a href="riwayat.html">Riwayat</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ===== HERO ===== -->
+        <section class="hero">
+            <h1>Laper? Tenang, masakan rumah udah bisa nyampe rumahmu.</h1>
+            <p>Pesan dari rumah aja. Gudeg, soto, rawon, sampai klepon, semua ada.</p>
+        </section>
+
+        <!-- ===== DAFTAR MENU ===== -->
+        <section aria-label="Pilih menu">
+
+            <!-- Pencarian & tombol keranjang -->
+            <div class="tools">
+                <input id="cari" type="search" placeholder="Cari menu, misal: soto" aria-label="Cari menu">
+                <button id="btnKeranjang" class="alt" type="button">
+                    🛒 Keranjang<span id="badge">0</span>
+                </button>
+            </div>
+
+            <!-- Panel keranjang (muncul saat tombol keranjang diklik) -->
+            <div id="panel">
+                <h2>Keranjang kamu</h2>
+                <div id="isiPanel"></div>
+                <p style="margin-top:.8rem">
+                    <a href="pesanan.html">
+                        <button type="button">Lanjut pesan</button>
+                    </a>
+                    <button id="kosongkan" class="alt" type="button">Kosongkan</button>
+                </p>
+            </div>
+
+            <!-- Filter kategori -->
+            <div class="tools" id="filter">
+                <button class="alt aktif" data-k="Semua">Semua</button>
+                <button class="alt" data-k="Makanan">Makanan</button>
+                <button class="alt" data-k="Lauk">Lauk</button>
+                <button class="alt" data-k="Cemilan">Cemilan</button>
+                <button class="alt" data-k="Minuman">Minuman</button>
+            </div>
+
+            <!-- Kartu menu dibuat otomatis oleh app.js -->
+            <div class="grid" id="grid"></div>
+
+        </section>
+    </main>
+
+    <!-- Notifikasi (toast) -->
+    <div id="toast" role="status"></div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <p>© 2026 Warung Nusantara · Kedai makanan tradisional · UAS Pemrograman Web 1</p>
+    </footer>
+
+    <!-- ===== SCRIPT ===== -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

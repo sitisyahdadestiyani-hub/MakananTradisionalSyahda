@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Riwayat - Warung Nusantara</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+    <body data-page="riwayat">
+        <header>
+            <div class="bar">
+                <a class="logo" href="index.html">Warung Makan Tradisional Syahda 👩🏻‍🍳</a>
+                <nav aria-label="Navigasi utama">
+                    <a href="index.html">Menu</a>
+                    <a href="pesanan.html">Pesanan</a>
+                    <a href="riwayat.html" class="aktif">Riwayat</a>
+                </nav>
+            </div>
+        </header>
+        <main>
+            <h1>Riwayat transaksi</h1>
+            <div class="stat" style="margin-top:1rem">
+                    <div>Total pesanan<b id="sTotal">0</b>
+                </div>
+                    <div>Belum selesai<b id="sProses">0</b>
+                </div>
+                    <div>Pendapatan (selesai)<b id="sUang">Rp 0</b>
+                </div>
+            </div>
+                <div class="tools">
+                    <select id="fstatus" aria-label="Filter status" style="max-width:220px">
+                        <option>Semua</option>
+                        <option>Diproses</option>
+                        <option>Siap</option>
+                        <option>Selesai</option>
+                    </select>
+                </div>
+                <div class="tabel">
+                    <table>
+                        <thead>
+                            <tr>    
+                                <th>Kode</th>
+                                <th>Pemesan</th>
+                                <th>Item</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                            <tbody id="isi"></tbody>
+                    </table>
+                </div>
+        </main>
+            <footer><p>© 2026 Warung Nusantara · Kedai makanan tradisional · UAS Pemrograman Web 1</p></footer>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+            <script src="js/script.js">
+        </script>
+    </body>
+</html>

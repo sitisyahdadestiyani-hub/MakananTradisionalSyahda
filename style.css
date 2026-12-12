@@ -1,0 +1,523 @@
+/* ==========================================================================
+   Warung Nusantara Syahda 👩🏻‍🍳
+   Tema: hijau daun pisang, merah sambal, kuning kunyit
+   ==========================================================================
+   DAFTAR ISI
+   1. Variabel warna
+   2. Reset & Base
+   3. Header & Navigasi
+   4. Layout utama & Hero
+   5. Form (input, select, textarea)
+   6. Tombol
+   7. Halaman Menu (pencarian, filter, kartu menu)
+   8. Keranjang & Toast
+   9. Halaman Pesanan (ringkasan & form)
+   10. Halaman Riwayat (statistik & tabel)
+   11. Footer & Utility
+   12. Responsive & Reduced motion
+   13. Halaman Welcome (Get Started)
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. VARIABEL WARNA
+   ========================================================================== */
+:root {
+  --daun: #2f4a2b;
+  --sambal: #b3261e;
+  --kunyit: #e9a820;
+  --kertas: #f6f1e3;
+  --teks: #26231c;
+  --putih: #fff;
+}
+
+
+/* ==========================================================================
+   2. RESET & BASE
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family: "Nunito Sans", system-ui, sans-serif;
+  background: var(--kertas);
+  color: var(--teks);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Bitter", Georgia, serif;
+  line-height: 1.2;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--kunyit);
+  outline-offset: 2px;
+}
+
+
+/* ==========================================================================
+   3. HEADER & NAVIGASI
+   ========================================================================== */
+header {
+  background: var(--daun);
+  color: var(--putih);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.bar {
+  max-width: 1080px;
+  margin: auto;
+  padding: .8rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-family: "Bitter", serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-decoration: none;
+  margin-right: auto;
+}
+
+nav {
+  display: flex;
+  gap: .3rem;
+  flex-wrap: wrap;
+}
+
+nav a {
+  text-decoration: none;
+  padding: .4rem .8rem;
+  border-radius: 6px;
+}
+
+nav a:hover,
+nav a.aktif {
+  background: var(--kunyit);
+  color: var(--teks);
+}
+
+
+/* ==========================================================================
+   4. LAYOUT UTAMA & HERO
+   ========================================================================== */
+main {
+  max-width: 1080px;
+  margin: auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.hero {
+  background: var(--daun);
+  color: var(--putih);
+  border-radius: 12px;
+  padding: 2.5rem 1.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 8px solid var(--kunyit);
+}
+
+.hero h1 {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  max-width: none;      
+}
+
+.hero p {
+  max-width: 70ch;     
+  margin-top: .6rem;
+  opacity: .9;
+}
+
+
+/* ==========================================================================
+   5. FORM (INPUT, SELECT, TEXTAREA)
+   ========================================================================== */
+input,
+select,
+textarea {
+  font: inherit;
+  padding: .6rem .8rem;
+  border: 2px solid #cfc7ad;
+  border-radius: 8px;
+  background: var(--putih);
+  width: 100%;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--daun);
+}
+
+.field {
+  margin-bottom: .9rem;
+}
+
+.field label {
+  font-weight: 700;
+  display: block;
+  margin-bottom: .2rem;
+}
+
+.err {
+  color: var(--sambal);
+  font-size: .85rem;
+  min-height: 1.1rem;
+}
+
+.invalid {
+  border-color: var(--sambal) !important;
+}
+
+
+/* ==========================================================================
+   6. TOMBOL
+   ========================================================================== */
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  border-radius: 8px;
+  padding: .55rem 1rem;
+  background: var(--sambal);
+  color: var(--putih);
+  font-weight: 700;
+}
+
+button:hover {
+  filter: brightness(1.1);
+}
+
+/* Tombol sekunder (putih, berbingkai) */
+button.alt {
+  background: var(--putih);
+  color: var(--teks);
+  border: 2px solid #cfc7ad;
+}
+
+button.alt.aktif {
+  background: var(--daun);
+  color: var(--putih);
+  border-color: var(--daun);
+}
+
+
+/* ==========================================================================
+   7. HALAMAN MENU (PENCARIAN, FILTER, KARTU MENU)
+   ========================================================================== */
+.tools {
+  display: flex;
+  gap: .6rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.tools input {
+  flex: 1 1 220px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.kartu {
+  background: var(--putih);
+  border-radius: 10px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  border-left: 5px solid var(--kunyit);
+}
+
+.kartu .ikon,
+.kartu .foto {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+}
+
+.kartu .foto {
+  object-fit: cover;
+}
+
+.kartu .ikon {
+  display: grid;
+  place-items: center;
+  font-size: 3rem;
+  background: #f3ecd8;
+}
+
+.kartu .harga {
+  color: var(--sambal);
+  font-weight: 800;
+}
+
+.kartu small {
+  color: #6b6556;
+}
+
+.kartu button {
+  margin-top: auto;
+}
+
+
+/* ==========================================================================
+   8. KERANJANG & TOAST
+   ========================================================================== */
+#btnKeranjang {
+  position: relative;
+  background: var(--kunyit);
+  color: var(--teks);
+}
+
+#badge {
+  background: var(--sambal);
+  color: #fff;
+  border-radius: 99px;
+  padding: 0 .5rem;
+  margin-left: .3rem;
+  font-size: .85rem;
+}
+
+#panel {
+  display: none;
+  background: var(--putih);
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border: 2px solid var(--kunyit);
+}
+
+.baris {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  padding: .4rem 0;
+  border-bottom: 1px dashed #d8d0b8;
+  flex-wrap: wrap;
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+.qty button {
+  padding: .1rem .6rem;
+}
+
+.total {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--daun);
+}
+
+#toast {
+  position: fixed;
+  bottom: 1.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--daun);
+  color: #fff;
+  padding: .7rem 1.2rem;
+  border-radius: 8px;
+  display: none;
+  z-index: 20;
+}
+
+
+/* ==========================================================================
+   9. HALAMAN PESANAN (RINGKASAN & FORM)
+   ========================================================================== */
+.dua {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.box {
+  background: var(--putih);
+  border-radius: 10px;
+  padding: 1.2rem;
+}
+
+
+/* ==========================================================================
+   10. HALAMAN RIWAYAT (STATISTIK & TABEL)
+   ========================================================================== */
+.stat {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.stat div {
+  background: var(--putih);
+  padding: 1rem;
+  border-radius: 10px;
+  border-top: 5px solid var(--sambal);
+}
+
+.stat b {
+  display: block;
+  font-size: 1.5rem;
+  font-family: "Bitter", serif;
+}
+
+.tabel {
+  overflow-x: auto;
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--putih);
+}
+
+th,
+td {
+  padding: .6rem;
+  text-align: left;
+  border-bottom: 1px solid #e3dcc6;
+  vertical-align: top;
+}
+
+th {
+  background: var(--daun);
+  color: #fff;
+}
+
+
+/* ==========================================================================
+   11. FOOTER & UTILITY
+   ========================================================================== */
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  background: var(--daun);
+  color: #fff;
+}
+
+.kosong {
+  padding: 1.5rem;
+  text-align: center;
+  color: #6b6556;
+}
+
+
+/* ==========================================================================
+   12. RESPONSIVE & REDUCED MOTION
+   ========================================================================== */
+@media (max-width: 700px) {
+  .dua {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   13. HALAMAN WELCOME (GET STARTED)
+   ========================================================================== */
+/* ==========================================================================
+   13. HALAMAN WELCOME (GET STARTED)
+   ========================================================================== */
+.welcome-body { background: var(--daun); }
+
+.welcome {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.welcome-card {
+  width: min(100%, 380px);
+  background: #f1d9cf;
+  border-radius: 28px;
+  padding: 2rem 1.8rem;
+  text-align: center;
+  box-shadow: 0 12px 0 var(--kunyit);
+}
+
+.welcome-ikon {
+  min-height: 170px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1rem;
+}
+
+.foto-slide {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 5px solid #fff;
+}
+
+.welcome-card h1 { font-size: 1.8rem; margin-top: .5rem; }
+
+.welcome-card p {
+  margin: .5rem auto 1.2rem;
+  max-width: 28ch;
+  color: #5b4a42;
+  font-size: .95rem;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: .4rem;
+  margin-bottom: 1.8rem;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: #e8a58a;
+  cursor: pointer;
+  transition: width .2s;
+}
+
+.dot.aktif { width: 28px; background: #e8742f; }
+
+.btn-start {
+  display: block;
+  background: #e8742f;
+  color: #fff;
+  font-weight: 800;
+  padding: .9rem 1rem;
+  border-radius: 99px;
+  text-decoration: none;
+  box-shadow: 0 6px 0 #b9561b;
+}
